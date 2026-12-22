@@ -5,8 +5,10 @@ SAFE_DELAY = 3
 
 
 def detect_risk(distance_cm, adult_present):
-    return distance_cm <= DANGER_DISTANCE and not adult_present
+    if distance_cm < 0:
+        raise ValueError("Distance cannot be negative")
 
+    return distance_cm <= DANGER_DISTANCE and not adult_present
 
 def generate_alert(danger):
     return danger
