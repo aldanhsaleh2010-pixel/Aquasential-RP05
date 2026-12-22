@@ -6,11 +6,6 @@ Swimming Pool Safety System — Software Simulation
 
 Aquasential is a Python-based swimming pool safety simulation designed to help caregivers evaluate potential risks through rule-based detection, alerts, and simulated barrier control.
 
-## How to use it
-
-1. Download the repository and open the project folder using Python.
-2. Call the evaluate_system function in rules.py with the required inputs: distance in centimeters, adult presence, current barrier status, and safe duration.
-3. Check the returned danger, alert, and barrier status, or run the automated tests to verify the system behavior.
 
 ## How to add a change
 
