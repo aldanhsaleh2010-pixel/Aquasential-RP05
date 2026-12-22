@@ -1,16 +1,16 @@
 
 # Aquasential
-AI-Powered Drowning Prevention System
+Swimming Pool Safety System — Software Simulation
 
 ## About
 
-Aquasential is a swimming pool safety system designed to help caregivers protect children through risk detection, alerts, and simulated barrier activation.
+Aquasential is a Python-based swimming pool safety simulation designed to help caregivers evaluate potential risks through rule-based detection, alerts, and simulated barrier control.
 
 ## How to use it
 
-1. Open the Aquasential simulation interface.
-2. Enter the child's distance from the pool and whether an accompanying adult is present.
-3. View the risk level, alert, and simulated barrier status.
+1. Download the repository, open a terminal in the project folder, and start Python 3.
+2. Type `from rules import evaluate_system`, then run `evaluate_system(300, False)`. The parameters `barrier_raised` and `safe_seconds` are optional and default to `False` and `0`.
+3. Check the returned danger, alert, and simulated barrier status.
 
 ## How to add a change
 
