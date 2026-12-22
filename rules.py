@@ -13,6 +13,9 @@ def generate_alert(danger):
 
 
 def control_barrier(danger, barrier_raised, safe_seconds):
+    if safe_seconds < 0:
+        raise ValueError("Safe time cannot be negative")
+
     if danger:
         return True
 
