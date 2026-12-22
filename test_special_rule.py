@@ -1,26 +1,32 @@
+
 import unittest
 
-from rules import control_barrier
-from test_rules import SPECIAL_CASES
+from rules import detect_risk, control_barrier
+from test_rules import LIMIT_CASES, SPECIAL_CASES
 
 
-class TestSpecialRule(unittest.TestCase):
+class TestAquasential(unittest.TestCase):
+
+    def test_limit_cases(self):
+        for distance, adult, expected in LIMIT_CASES:
+            with self.subTest(distance=distance):
+                self.assertEqual(
+                    detect_risk(distance, adult), expected
+                )
+
     def test_special_cases(self):
-        expected_results = {
-            "TC3": True,
-            "TC4": True,
-            "TC5": False,
-            "TC6": False,
-            "TC7": True,
-            "TC8": True,
-        }
+        for danger, raised, seconds, expected in SPECIAL_CASES:
+            with self.subTest(seconds=seconds):
+                self.assertEqual(
+                    control_barrier(danger, raised, seconds),
+                    expected
+                )
 
-        for number, case in enumerate(SPECIAL_CASES, start=3):
-            test_id = f"TC{number}"
-            with self.subTest(test_id=test_id):
-                actual = control_barrier(*case)
-                self.assertEqual(actual, expected_results[test_id])
+    def test_invalid_time(self):
+        with self.assertRaises(ValueError):
+            control_barrier(False, True, -1)
 
 
 if __name__ == "__main__":
     unittest.main()
+
